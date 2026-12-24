@@ -28,11 +28,11 @@ import {
 
 const INSTAGRAM = "https://www.instagram.com/kcc.emsi/";
 
-function SplitWord({ word, className = "" }: { word: string; className?: string }) {
+function SplitWord({ word, className = "", charClass = "" }: { word: string; className?: string; charClass?: string }) {
   return (
     <span className={`inline-block overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom ${className}`}>
       {word.split("").map((ch, i) => (
-        <span key={i} data-hero-char className="inline-block will-change-transform">
+        <span key={i} data-hero-char className={`inline-block will-change-transform ${charClass}`} style={charClass ? { animationDelay: `${i * -0.45}s` } : undefined}>
           {ch === " " ? "\u00A0" : ch}
         </span>
       ))}
@@ -49,9 +49,9 @@ export default function Home() {
       <Motion />
 
       {/* Nav */}
-      <header className="fixed inset-x-0 top-0 z-50 mix-blend-difference">
+      <header className="fixed inset-x-0 top-0 z-50 bg-ink/90 backdrop-blur-md">
         <nav
-          className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-5 sm:px-8"
+          className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-3.5 sm:px-8"
           aria-label="Navigation principale"
         >
           <a href="#top" className="display flex items-center gap-3 text-2xl font-black text-paper">
@@ -101,9 +101,7 @@ export default function Home() {
           <h1 className="display mt-4 text-[clamp(3.4rem,11.5vw,10.5rem)] font-black">
             <SplitWord word="La Corée," />
             <br />
-            <span className="gradient-text">
-              <SplitWord word="à Casablanca." />
-            </span>
+<SplitWord word="à Casablanca." charClass="gradient-text" />
           </h1>
           <div className="mt-8 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
             <p data-hero className="max-w-xl text-lg leading-relaxed font-medium sm:text-xl">
@@ -165,7 +163,7 @@ export default function Home() {
               <h2 className="display text-5xl font-black sm:text-7xl" data-reveal-solo>
                 Séoul commence ici.
               </h2>
-              <p className="display mt-10 max-w-4xl text-3xl leading-[1.12] font-extrabold sm:text-5xl">
+              <p className="mt-10 max-w-4xl text-3xl leading-[1.15] font-extrabold tracking-[-0.02em] sm:text-5xl">
                 {MANIFESTO.split(" ").map((word, i) => (
                   <span key={i} data-word>
                     {word}{" "}
@@ -236,7 +234,7 @@ export default function Home() {
           </h2>
 
           <article className="beam mt-14 rounded-[2rem] bg-paper p-[3px]" data-reveal-solo>
-            <div className="relative grid overflow-hidden rounded-[calc(2rem-3px)] bg-ink lg:grid-cols-2">
+            <div className="relative z-10 grid overflow-hidden rounded-[calc(2rem-3px)] bg-ink lg:grid-cols-2">
               <PicnicSun className="h-72 w-full object-cover lg:h-full" />
               <div className="p-8 sm:p-12">
                 <p className="kr text-xl font-black text-gold">한국 피크닉</p>

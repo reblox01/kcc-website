@@ -65,10 +65,10 @@ export default function ShaderHero() {
         vec3 paper = vec3(0.95, 0.93, 0.87);
 
         vec3 col = ink;
-        col = mix(col, blue, smoothstep(0.28, 0.72, f) * 0.85);
-        col = mix(col, red, smoothstep(0.52, 0.92, f + 0.18 * q.x) * 0.9);
+        col = mix(col, blue, smoothstep(0.34, 0.78, f) * 0.8);
+        col = mix(col, red, smoothstep(0.66, 1.02, f + 0.14 * q.x) * 0.88);
         // gold seam where the two currents meet
-        float seam = smoothstep(0.035, 0.0, abs(f - 0.58)) ;
+        float seam = smoothstep(0.035, 0.0, abs(f - 0.68)) ;
         col = mix(col, gold, seam * 0.55);
         // soft paper light top right
         float glow = smoothstep(1.15, 0.0, distance(uv, vec2(0.86, 0.92)));

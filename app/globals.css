@@ -104,7 +104,7 @@ body {
   content: "";
   position: absolute;
   inset: -60%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 162, 39, 0.55) 40deg, transparent 90deg);
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 162, 39, 0.9) 40deg, transparent 90deg);
   animation: spin 6s linear infinite;
   pointer-events: none;
 }

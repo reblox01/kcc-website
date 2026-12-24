@@ -73,10 +73,11 @@ export function PicnicSun({ className = "" }: { className?: string }) {
       <path d="M0 222 Q100 192 200 218 T400 210 L400 260 L0 260 Z" fill="#2e7d6b" />
       <path d="M0 240 Q120 216 240 238 T400 234 L400 260 L0 260 Z" fill="#121016" />
       {[52, 96, 310, 352].map((x) => (
-        <g key={x} stroke="#121016" strokeWidth="5" strokeLinecap="round">
-          <line x1={x} y1="226" x2={x} y2="188" />
-          <line x1={x} y1="198" x2={x - 16} y2="180" />
-          <line x1={x} y1="198" x2={x + 16} y2="180" />
+        <g key={x}>
+          <rect x={x - 3} y="196" width="6" height="32" fill="#121016" />
+          <circle cx={x} cy="178" r="22" fill="#1d4e89" />
+          <circle cx={x - 16} cy="192" r="14" fill="#2e7d6b" />
+          <circle cx={x + 16} cy="192" r="14" fill="#14365f" />
         </g>
       ))}
     </svg>
