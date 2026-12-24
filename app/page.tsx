@@ -15,7 +15,9 @@ import {
 } from "lucide-react";
 import ShaderHero from "@/components/ShaderHero";
 import Motion from "@/components/Motion";
-import { Activities, SponsorPicker } from "@/components/Interactive";
+import { SponsorPicker } from "@/components/Interactive";
+import { StackedUnivers } from "@/components/Stacked";
+import { JoinWizard, ContactForm } from "@/components/Forms";
 import {
   Taegeuk,
   HanokRoof,
@@ -55,7 +57,8 @@ export default function Home() {
           aria-label="Navigation principale"
         >
           <a href="#top" className="display flex items-center gap-3 text-2xl font-black text-paper">
-            <Taegeuk className="spin-slow h-9 w-9" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/insta/logo.webp" alt="Logo du Korean Culture Club EMSI" className="h-11 w-11 rounded-full bg-paper object-cover ring-2 ring-pink" />
             KCC
           </a>
           <div className="hidden items-center gap-8 font-semibold text-paper md:flex">
@@ -63,6 +66,8 @@ export default function Home() {
             <a href="#univers" className="hover:opacity-70">Univers</a>
             <a href="#evenements" className="hover:opacity-70">Événements</a>
             <a href="#sponsor" className="hover:opacity-70">Sponsor</a>
+            <a href="#rejoindre" className="hover:opacity-70">Rejoindre</a>
+            <a href="#contact" className="hover:opacity-70">Contact</a>
           </div>
           <a
             href={INSTAGRAM}
@@ -95,6 +100,8 @@ export default function Home() {
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pt-32 pb-10 sm:px-8">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img data-hero src="/images/insta/logo.webp" alt="Logo du Korean Culture Club EMSI" className="float-y mb-6 h-28 w-28 rounded-full bg-paper object-cover shadow-2xl ring-4 ring-pink sm:h-36 sm:w-36" />
           <p data-hero className="kr text-xl font-black text-gold sm:text-2xl">
             한국문화클럽 · EMSI Casablanca
           </p>
@@ -210,11 +217,11 @@ export default function Home() {
             </p>
           </div>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed font-medium" data-reveal-solo>
-            Choisis ton univers. Chaque activité du club part d&apos;une de ces six portes,
-            et toutes mènent au même endroit : une communauté.
+            Fais défiler : six cartes, six portes vers la Corée, avec les vraies
+            affiches du club. Toutes mènent au même endroit : une communauté.
           </p>
           <div className="mt-12">
-            <Activities />
+            <StackedUnivers />
           </div>
         </div>
       </section>
@@ -310,51 +317,34 @@ export default function Home() {
         <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="display max-w-2xl text-5xl font-black sm:text-7xl" data-reveal-solo>
-              Les couleurs de la Corée.
+              Le club, en vrai.
             </h2>
             <p className="max-w-sm leading-relaxed font-medium opacity-80" data-reveal-solo>
-              Dancheong, hanok, taegeuk. La palette traditionnelle coréenne guide
-              tout ce que le club crée, de ses affiches à ce site.
+              Nos vraies affiches, depuis notre Instagram. Rose sakura, bleu nuit
+              et rouge taegeuk : les couleurs du logo guident tout ce que le club crée.
             </p>
           </div>
 
-          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-4" data-reveal-group>
-            <figure data-reveal className="card-lift overflow-hidden rounded-[1.5rem] lg:col-span-2">
-              <HanokRoof className="h-64 w-full sm:h-80" />
-              <figcaption className="bg-ink-2 px-5 py-4 font-semibold">
-                Hanok, la maison traditionnelle <span className="kr text-gold">한옥</span>
-              </figcaption>
-            </figure>
-            <figure data-reveal className="card-lift overflow-hidden rounded-[1.5rem]">
-              <HangulPoster className="h-64 sm:h-80" />
-              <figcaption className="bg-ink-2 px-5 py-4 font-semibold">
-                Hangul, notre typographie
-              </figcaption>
-            </figure>
-            <figure data-reveal className="card-lift overflow-hidden rounded-[1.5rem]">
-              <FanArt className="h-64 w-full sm:h-80" />
-              <figcaption className="bg-ink-2 px-5 py-4 font-semibold">
-                Buchaechum, la danse de l&apos;éventail <span className="kr text-gold">부채춤</span>
-              </figcaption>
-            </figure>
-            <figure data-reveal className="card-lift overflow-hidden rounded-[1.5rem]">
-              <DancheongPattern className="h-64 w-full sm:h-80" />
-              <figcaption className="bg-ink-2 px-5 py-4 font-semibold">
-                Dancheong, les cinq couleurs <span className="kr text-gold">단청</span>
-              </figcaption>
-            </figure>
-            <figure data-reveal className="card-lift overflow-hidden rounded-[1.5rem] lg:col-span-2">
-              <SeoulSkyline className="h-64 w-full sm:h-80" />
-              <figcaption className="bg-ink-2 px-5 py-4 font-semibold">
-                Séoul, la ville qui nous inspire <span className="kr text-gold">서울</span>
-              </figcaption>
-            </figure>
-            <figure data-reveal className="card-lift flex flex-col items-center justify-center gap-4 overflow-hidden rounded-[1.5rem] bg-paper p-8 text-ink">
-              <Taegeuk className="spin-slow w-32 sm:w-40" />
-              <figcaption className="text-center font-semibold">
-                Taegeuk, l&apos;équilibre des opposés <span className="kr text-red">태극</span>
-              </figcaption>
-            </figure>
+          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-3" data-reveal-group>
+            {[
+              { src: "/images/insta/picnic.webp", alt: "Affiche du Korean Picnic KCC", cap: "Korean Picnic, 27 décembre 2026", href: "https://www.instagram.com/p/DhQKRP2gCXZ/" },
+              { src: "/images/insta/kimbap-workshop.webp", alt: "Affiche de l'atelier kimbap KCC", cap: "Atelier cuisine coréenne, novembre 2026", href: "https://www.instagram.com/p/Dfe5Dj8gMUX/" },
+              { src: "/images/insta/opening.jpg", alt: "Affiche de la cérémonie d'ouverture KCC", cap: "Cérémonie d'ouverture, 24 octobre 2026", href: "https://www.instagram.com/p/Deokon8g1hn/" },
+              { src: "/images/insta/club-stands.jpg", alt: "Affiche des stands KCC à l'EMSI", cap: "Nos stands dans les campus, octobre 2026", href: "https://www.instagram.com/p/Dec_I5WCY7A/" },
+              { src: "/images/insta/recruitment.jpg", alt: "Affiche de recrutement KCC", cap: "Recrutement des membres, octobre 2026", href: "https://www.instagram.com/p/DeL0cTes0JH/" },
+              { src: "/images/insta/launch.jpg", alt: "Visuel de lancement KCC", cap: "Le lancement du club, septembre 2026", href: "https://www.instagram.com/p/Dc3OTVngE7e/" },
+            ].map((post) => (
+              <figure key={post.src} data-reveal className="card-lift group overflow-hidden rounded-[1.5rem]">
+                <a href={post.href} target="_blank" rel="noreferrer" aria-label={`${post.cap}, voir sur Instagram`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={post.src} alt={post.alt} loading="lazy" className="h-72 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 sm:h-96" />
+                </a>
+                <figcaption className="flex items-center justify-between gap-3 bg-ink-2 px-5 py-4 font-semibold">
+                  {post.cap}
+                  <Instagram className="h-4 w-4 shrink-0 text-pink" aria-hidden="true" />
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
         <div className="dancheong h-4" aria-hidden="true" />
@@ -408,7 +398,7 @@ export default function Home() {
       </section>
 
       {/* Join */}
-      <section className="relative overflow-hidden bg-red text-paper">
+      <section id="rejoindre" className="relative overflow-hidden bg-red text-paper">
         <div
           className="kr pointer-events-none absolute right-0 -bottom-16 text-[24vw] leading-none font-black whitespace-nowrap text-paper/[0.12] select-none"
           data-parallax="-20"
@@ -416,31 +406,68 @@ export default function Home() {
         >
           함께해요
         </div>
-        <div className="relative mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-36">
-          <h2 className="display max-w-4xl text-6xl font-black sm:text-8xl" data-reveal-solo>
-            Rejoins le club.
-          </h2>
-          <p className="mt-7 max-w-2xl text-lg leading-relaxed font-medium sm:text-xl" data-reveal-solo>
-            Étudiant à l&apos;EMSI et curieux de la Corée ? Le prochain événement est
-            le meilleur moyen de nous rencontrer. Tout commence sur Instagram.
-          </p>
-          <div className="mt-10 flex flex-wrap gap-3" data-reveal-solo>
-            <a
-              href={INSTAGRAM}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-primary inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 font-bold text-paper"
-            >
-              <Instagram className="h-5 w-5" aria-hidden="true" />
-              @kcc.emsi
-            </a>
-            <a
-              href="mailto:kcc.emsi@gmail.com"
-              className="btn-primary inline-flex items-center gap-2 rounded-full bg-paper px-8 py-4 font-bold text-ink"
-            >
-              <Mail className="h-5 w-5" aria-hidden="true" />
-              kcc.emsi@gmail.com
-            </a>
+        <div className="relative mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+            <div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/insta/logo.webp" alt="Logo du Korean Culture Club EMSI" className="h-24 w-24 rounded-full bg-paper object-cover ring-4 ring-paper/60" data-reveal-solo />
+              <h2 className="display mt-6 text-6xl font-black sm:text-8xl" data-reveal-solo>
+                Rejoins le club.
+              </h2>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed font-medium sm:text-xl" data-reveal-solo>
+                Étudiant à l&apos;EMSI et curieux de la Corée ? Inscris-toi ici en
+                une minute. Le bureau te contactera sur WhatsApp pour la suite.
+              </p>
+              <a
+                href={INSTAGRAM}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-primary mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-8 py-4 font-bold text-paper"
+                data-reveal-solo
+              >
+                <Instagram className="h-5 w-5" aria-hidden="true" />
+                @kcc.emsi
+              </a>
+            </div>
+            <div data-reveal-solo>
+              <JoinWizard />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className="relative overflow-hidden bg-ink">
+        <div
+          className="kr pointer-events-none absolute -top-8 right-0 text-[18vw] leading-none font-black whitespace-nowrap text-pink/[0.08] select-none"
+          data-parallax="22"
+          aria-hidden="true"
+        >
+          연락
+        </div>
+        <div className="relative mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-start">
+            <div>
+              <h2 className="display text-5xl font-black sm:text-7xl" data-reveal-solo>
+                Sponsor, partenaire, <span className="gradient-text">parlons-nous.</span>
+              </h2>
+              <p className="mt-7 max-w-xl text-lg leading-relaxed font-medium opacity-90" data-reveal-solo>
+                Restaurant coréen, épicerie asiatique, K-beauty, café, lieu pour nos
+                ateliers : écris au club. On répond vite, et on construit des
+                collaborations qui donnent envie de revenir.
+              </p>
+              <a
+                href="mailto:kcc.emsi@gmail.com"
+                className="btn-primary mt-8 inline-flex items-center gap-2 rounded-full bg-paper px-8 py-4 font-bold text-ink"
+                data-reveal-solo
+              >
+                <Mail className="h-5 w-5" aria-hidden="true" />
+                kcc.emsi@gmail.com
+              </a>
+            </div>
+            <div data-reveal-solo>
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>
@@ -451,7 +478,8 @@ export default function Home() {
           <div className="flex flex-wrap items-start justify-between gap-10">
             <div>
               <p className="display flex items-center gap-3 text-3xl font-black">
-                <Taegeuk className="h-10 w-10" /> KCC
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/insta/logo.webp" alt="Logo du Korean Culture Club EMSI" className="h-14 w-14 rounded-full bg-paper object-cover ring-2 ring-pink" /> KCC
               </p>
               <p className="mt-3 max-w-sm leading-relaxed font-medium opacity-75">
                 Korean Culture Club de l&apos;EMSI Casablanca.
@@ -466,6 +494,8 @@ export default function Home() {
               </div>
               <div className="flex flex-col gap-3">
                 <a href="#sponsor" className="hover:opacity-70">Devenir sponsor</a>
+                <a href="#rejoindre" className="hover:opacity-70">Rejoindre le club</a>
+                <a href="#contact" className="hover:opacity-70">Contact</a>
                 <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="hover:opacity-70">
                   Instagram
                 </a>
