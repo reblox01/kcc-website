@@ -44,7 +44,7 @@ body {
 .display {
   font-family: var(--font-display);
   letter-spacing: -0.035em;
-  line-height: 0.88;
+  line-height: 0.95;
   overflow-wrap: break-word;
   min-width: 0;
 }

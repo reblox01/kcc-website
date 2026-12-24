@@ -98,7 +98,7 @@ export default function Home() {
           <p data-hero className="kr text-xl font-black text-gold sm:text-2xl">
             한국문화클럽 · EMSI Casablanca
           </p>
-          <h1 className="display mt-4 text-[clamp(3.4rem,11.5vw,10.5rem)] font-black">
+          <h1 className="display mt-4 text-[clamp(2.7rem,11.5vw,10.5rem)] font-black">
             <SplitWord word="La Corée," />
             <br />
 <SplitWord word="à Casablanca." charClass="gradient-text" />
