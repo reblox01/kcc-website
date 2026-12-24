@@ -512,12 +512,26 @@ export default function Home() {
                 <a href="#sponsor" className="hover:opacity-70">Devenir sponsor</a>
                 <a href="#rejoindre" className="hover:opacity-70">Rejoindre le club</a>
                 <a href="#contact" className="hover:opacity-70">Contact</a>
-                <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="hover:opacity-70">
-                  Instagram
-                </a>
-                <a href="mailto:kcc.emsi@gmail.com" className="hover:opacity-70">
-                  kcc.emsi@gmail.com
-                </a>
+                <div className="mt-1 flex gap-3">
+                  <a
+                    href={INSTAGRAM}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Instagram du club, @kcc.emsi"
+                    title="@kcc.emsi"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-paper/30 text-paper transition-colors hover:border-red hover:bg-red focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink"
+                  >
+                    <Instagram className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                  <a
+                    href="mailto:kcc.emsi@gmail.com"
+                    aria-label="Écrire au club, kcc.emsi@gmail.com"
+                    title="kcc.emsi@gmail.com"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-paper/30 text-paper transition-colors hover:border-pink-deep hover:bg-pink-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink"
+                  >
+                    <Mail className="h-5 w-5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
             </nav>
           </div>
@@ -525,7 +539,15 @@ export default function Home() {
             className="display mt-16 text-[clamp(4rem,17vw,15rem)] leading-none font-black whitespace-nowrap text-paper/[0.13] select-none" data-footer-mast
             aria-hidden="true"
           >
-            KCC · 한국
+            {"KCC · 한국".split("").map((ch, i) =>
+              ch === " " ? (
+                <span key={i} className="inline-block">{"\u00A0"}</span>
+              ) : (
+                <span key={i} className="inline-block overflow-hidden pb-[0.08em] -mb-[0.08em] align-bottom">
+                  <span data-mast-char className="inline-block will-change-transform">{ch}</span>
+                </span>
+              )
+            )}
           </p>
           <div className="mt-6 flex flex-wrap justify-between gap-4 border-t border-paper/20 pt-6 text-sm font-semibold opacity-70">
             <span>Korean Culture Club, EMSI Casablanca, depuis 2026</span>

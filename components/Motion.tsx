@@ -10,7 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  * navbar state after hero, dancheong scroll progress, hero entrance and
  * parallax out, staggered reveals, parallax Hangul and media, marquee
  * reacting to scroll velocity, manifesto word light-up, footer mast
- * drift, magnetic buttons, pointer spotlight cards.
+ * letters rising one by one, magnetic buttons, spotlight cards.
  * Transform and opacity only. Reduced motion: navbar state and progress
  * still work (functional), travel animations off.
  */
@@ -162,18 +162,18 @@ export default function Motion() {
         );
       });
 
-      // Footer mast slides in from the side
+      // Footer mast letters rise bottom to top, one by one, clip masked
       gsap.fromTo(
-        "[data-footer-mast]",
-        { xPercent: 6, opacity: 0.4 },
+        "[data-mast-char]",
+        { yPercent: 115 },
         {
-          xPercent: 0,
-          opacity: 1,
+          yPercent: 0,
+          stagger: 0.14,
           ease: "none",
           scrollTrigger: {
             trigger: "[data-footer-mast]",
-            start: "top bottom",
-            end: "top 55%",
+            start: "top 98%",
+            end: "top 58%",
             scrub: 0.6,
           },
         }
