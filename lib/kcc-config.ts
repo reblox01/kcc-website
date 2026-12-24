@@ -8,7 +8,33 @@ export const KCC = {
   instagram: "https://www.instagram.com/kcc.emsi/",
   email: "kcc.emsi@gmail.com",
   logo: "/images/insta/logo.webp",
+  mark: "/images/kcc-mark.webp",
+  emsiLogoWhite: "/images/emsi-logo-white.png",
+  emsiLogoColor: "/images/emsi-logo-color.png",
 };
+
+/**
+ * Latest Instagram posts, newest first. Embeds are served live by
+ * Instagram for each permalink; update this list when the club posts.
+ * Picnic post dated 22 Dec 2026 is the latest known post.
+ */
+export const INSTAGRAM_POSTS = [
+  {
+    permalink: "https://www.instagram.com/p/DhQKRP2gCXZ/",
+    caption: "Korean Picnic, Parc de la Ligue Arabe",
+    date: "22 décembre 2026",
+  },
+  {
+    permalink: "https://www.instagram.com/p/Dfe5Dj8gMUX/",
+    caption: "Atelier cuisine coréenne, Let's Make Kimbap",
+    date: "Novembre 2026",
+  },
+  {
+    permalink: "https://www.instagram.com/p/Deokon8g1hn/",
+    caption: "Cérémonie d'ouverture du club",
+    date: "24 octobre 2026",
+  },
+];
 
 export const JOIN_FORM = {
   publicUrl:

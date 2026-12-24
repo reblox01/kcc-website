@@ -178,11 +178,6 @@ const TIERS = [
 
 export function SponsorPicker() {
   const [tier, setTier] = useState(TIERS[0]);
-  const mailto = `mailto:kcc.emsi@gmail.com?subject=${encodeURIComponent(
-    `Partenariat KCC · ${tier.name}`
-  )}&body=${encodeURIComponent(
-    `Bonjour KCC,\n\nNous sommes intéressés par la formule "${tier.name}" pour soutenir le Korean Culture Club de l'EMSI.\n\nPouvez-vous nous envoyer les détails ?\n\nMerci.`
-  )}`;
 
   return (
     <div>
@@ -227,7 +222,7 @@ export function SponsorPicker() {
         </div>
         <div className="flex flex-col gap-3">
           <a
-            href={mailto}
+            href="#contact"
             className="btn-primary inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 font-bold text-paper"
           >
             <Mail className="h-5 w-5" aria-hidden="true" />

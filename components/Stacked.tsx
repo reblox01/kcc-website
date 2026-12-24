@@ -19,8 +19,6 @@ const CARDS = [
     kr: "케이팝",
     cls: "bg-red text-paper",
     text: "Écoutes, chorégraphies, soirées clip. Le son qui a fait découvrir la Corée à toute une génération, vécu ensemble, pas chacun dans son casque.",
-    img: "/images/insta/club-stands.jpg",
-    alt: "Affiche KCC des stands de clubs à l'EMSI",
   },
   {
     icon: UtensilsCrossed,
@@ -28,8 +26,6 @@ const CARDS = [
     kr: "음식",
     cls: "bg-pink text-ink",
     text: "Kimchi, kimbap, tteokbokki. Notre atelier kimbap a réuni les étudiants autour de la table coréenne, le coeur du club.",
-    img: "/images/insta/kimbap-workshop.webp",
-    alt: "Affiche de l'atelier cuisine coréenne KCC, Let's Make Kimbap",
   },
   {
     icon: Languages,
@@ -37,8 +33,6 @@ const CARDS = [
     kr: "한국어",
     cls: "bg-blue text-paper",
     text: "Hangul, premières phrases, prononciation. 안녕하세요 devient vite un réflexe, pas une leçon.",
-    img: "/images/insta/opening.jpg",
-    alt: "Affiche de la cérémonie d'ouverture KCC du 24 octobre 2026",
   },
   {
     icon: Clapperboard,
@@ -46,8 +40,6 @@ const CARDS = [
     kr: "드라마",
     cls: "bg-ink text-paper",
     text: "Projections, recommandations et débats. Un épisode, puis deux heures de discussion. C'est aussi ça, la culture.",
-    img: "/images/insta/launch.jpg",
-    alt: "Visuel de lancement du Korean Culture Club EMSI",
   },
   {
     icon: Dices,
@@ -55,8 +47,6 @@ const CARDS = [
     kr: "전통놀이",
     cls: "bg-pink-deep text-paper",
     text: "Ddakji, yutnori et jeux de cour coréens, testés sur la pelouse du Parc de la Ligue Arabe lors de notre Korean Picnic.",
-    img: "/images/insta/picnic.webp",
-    alt: "Affiche du Korean Picnic KCC au Parc de la Ligue Arabe",
   },
   {
     icon: Landmark,
@@ -64,8 +54,6 @@ const CARDS = [
     kr: "문화",
     cls: "bg-paper text-ink",
     text: "Hanbok, hanok, fêtes traditionnelles. Derrière chaque tendance, il y a mille ans d'histoire. On prend le temps de la raconter.",
-    img: "/images/insta/recruitment.jpg",
-    alt: "Affiche de recrutement KCC EMSI",
   },
 ];
 
@@ -143,15 +131,11 @@ export function StackedUnivers() {
                 </p>
                 <p className="mt-5 max-w-xl text-lg leading-relaxed font-medium">{card.text}</p>
               </div>
-              <div className="relative min-h-64 overflow-hidden lg:min-h-[26rem]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  data-stack-img
-                  src={card.img}
-                  alt={card.alt}
-                  loading="lazy"
-                  className="absolute inset-0 h-[112%] w-full object-cover object-top"
-                />
+              <div className="relative flex min-h-64 items-center justify-center overflow-hidden bg-black/15 lg:min-h-[26rem]" aria-hidden="true">
+                <span data-stack-img className="kr display px-6 text-center text-[clamp(4rem,10vw,8.5rem)] leading-none font-black opacity-30 select-none">
+                  {card.kr}
+                </span>
+                <Icon className="absolute right-8 bottom-8 h-14 w-14 opacity-40" strokeWidth={1.4} />
               </div>
             </div>
           </article>

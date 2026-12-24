@@ -18,6 +18,8 @@ import Motion from "@/components/Motion";
 import { SponsorPicker } from "@/components/Interactive";
 import { StackedUnivers } from "@/components/Stacked";
 import { JoinWizard, ContactForm } from "@/components/Forms";
+import { FormGate } from "@/components/Gates";
+import { InstagramFeed } from "@/components/InstagramFeed";
 import {
   Taegeuk,
   HanokRoof,
@@ -56,10 +58,11 @@ export default function Home() {
           className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-3.5 sm:px-8"
           aria-label="Navigation principale"
         >
-          <a href="#top" className="display flex items-center gap-3 text-2xl font-black text-paper">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/images/insta/logo.webp" alt="Logo du Korean Culture Club EMSI" className="h-11 w-11 rounded-full bg-paper object-cover ring-2 ring-pink" />
-            KCC
+          <a href="#top" aria-label="KCC, retour en haut" className="flex items-center">
+            <span className="rounded-xl bg-paper px-2.5 py-1.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/kcc-mark.webp" alt="KCC, Korean Culture Club EMSI" className="h-8 w-auto sm:h-9" />
+            </span>
           </a>
           <div className="hidden items-center gap-8 font-semibold text-paper md:flex">
             <a href="#club" className="hover:opacity-70">Le club</a>
@@ -69,15 +72,23 @@ export default function Home() {
             <a href="#rejoindre" className="hover:opacity-70">Rejoindre</a>
             <a href="#contact" className="hover:opacity-70">Contact</a>
           </div>
-          <a
-            href={INSTAGRAM}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-primary inline-flex items-center gap-2 rounded-full bg-paper px-5 py-2.5 text-sm font-bold text-ink"
-          >
-            <Instagram className="h-4 w-4" aria-hidden="true" />
-            Rejoindre
-          </a>
+          <div className="flex items-center gap-2.5">
+            <a
+              href="#rejoindre"
+              className="btn-primary inline-flex items-center gap-2 rounded-full bg-red px-5 py-2.5 text-sm font-bold text-paper"
+            >
+              Rejoindre
+            </a>
+            <a
+              href={INSTAGRAM}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram du club, @kcc.emsi"
+              className="btn-primary inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink"
+            >
+              <Instagram className="h-5 w-5" aria-hidden="true" />
+            </a>
+          </div>
         </nav>
       </header>
 
@@ -102,9 +113,13 @@ export default function Home() {
         <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pt-32 pb-10 sm:px-8">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img data-hero src="/images/insta/logo.webp" alt="Logo du Korean Culture Club EMSI" className="float-y mb-6 h-28 w-28 rounded-full bg-paper object-cover shadow-2xl ring-4 ring-pink sm:h-36 sm:w-36" />
-          <p data-hero className="kr text-xl font-black text-gold sm:text-2xl">
-            한국문화클럽 · EMSI Casablanca
-          </p>
+          <div data-hero className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <p className="kr text-xl font-black text-gold sm:text-2xl">
+              한국문화클럽 · EMSI Casablanca
+            </p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/emsi-logo-white.png" alt="EMSI, École Marocaine des Sciences de l'Ingénieur" className="h-9 w-auto opacity-90 sm:h-10" />
+          </div>
           <h1 className="display mt-4 text-[clamp(2.7rem,11.5vw,10.5rem)] font-black">
             <SplitWord word="La Corée," />
             <br />
@@ -312,39 +327,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Gallery */}
-      <section className="bg-ink">
+      {/* Latest Instagram posts */}
+      <section id="posts" className="bg-ink">
         <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="display max-w-2xl text-5xl font-black sm:text-7xl" data-reveal-solo>
-              Le club, en vrai.
+              Derniers posts.
             </h2>
             <p className="max-w-sm leading-relaxed font-medium opacity-80" data-reveal-solo>
-              Nos vraies affiches, depuis notre Instagram. Rose sakura, bleu nuit
-              et rouge taegeuk : les couleurs du logo guident tout ce que le club crée.
+              Le club vit sur Instagram : annonces, ateliers et sorties,
+              en direct depuis <span className="font-bold text-pink">@kcc.emsi</span>.
             </p>
           </div>
-
-          <div className="mt-14 grid grid-cols-2 gap-4 lg:grid-cols-3" data-reveal-group>
-            {[
-              { src: "/images/insta/picnic.webp", alt: "Affiche du Korean Picnic KCC", cap: "Korean Picnic, 27 décembre 2026", href: "https://www.instagram.com/p/DhQKRP2gCXZ/" },
-              { src: "/images/insta/kimbap-workshop.webp", alt: "Affiche de l'atelier kimbap KCC", cap: "Atelier cuisine coréenne, novembre 2026", href: "https://www.instagram.com/p/Dfe5Dj8gMUX/" },
-              { src: "/images/insta/opening.jpg", alt: "Affiche de la cérémonie d'ouverture KCC", cap: "Cérémonie d'ouverture, 24 octobre 2026", href: "https://www.instagram.com/p/Deokon8g1hn/" },
-              { src: "/images/insta/club-stands.jpg", alt: "Affiche des stands KCC à l'EMSI", cap: "Nos stands dans les campus, octobre 2026", href: "https://www.instagram.com/p/Dec_I5WCY7A/" },
-              { src: "/images/insta/recruitment.jpg", alt: "Affiche de recrutement KCC", cap: "Recrutement des membres, octobre 2026", href: "https://www.instagram.com/p/DeL0cTes0JH/" },
-              { src: "/images/insta/launch.jpg", alt: "Visuel de lancement KCC", cap: "Le lancement du club, septembre 2026", href: "https://www.instagram.com/p/Dc3OTVngE7e/" },
-            ].map((post) => (
-              <figure key={post.src} data-reveal className="card-lift group overflow-hidden rounded-[1.5rem]">
-                <a href={post.href} target="_blank" rel="noreferrer" aria-label={`${post.cap}, voir sur Instagram`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={post.src} alt={post.alt} loading="lazy" className="h-72 w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 sm:h-96" />
-                </a>
-                <figcaption className="flex items-center justify-between gap-3 bg-ink-2 px-5 py-4 font-semibold">
-                  {post.cap}
-                  <Instagram className="h-4 w-4 shrink-0 text-pink" aria-hidden="true" />
-                </figcaption>
-              </figure>
-            ))}
+          <div className="mt-14">
+            <InstagramFeed />
           </div>
         </div>
         <div className="dancheong h-4" aria-hidden="true" />
@@ -430,7 +426,15 @@ export default function Home() {
               </a>
             </div>
             <div data-reveal-solo>
-              <JoinWizard />
+              <FormGate
+                id="rejoindre"
+                dark
+                ctaTitle="Prêt à nous rejoindre ?"
+                ctaText="Cinq petites étapes, une minute. Tes réponses arrivent directement au bureau du club."
+                ctaLabel="Ouvrir le formulaire"
+              >
+                <JoinWizard />
+              </FormGate>
             </div>
           </div>
         </div>
@@ -466,7 +470,14 @@ export default function Home() {
               </a>
             </div>
             <div data-reveal-solo>
-              <ContactForm />
+              <FormGate
+                id="contact"
+                ctaTitle="Une collaboration en tête ?"
+                ctaText="Sponsor, partenaire, lieu pour nos ateliers : dis-nous tout, on te répond vite."
+                ctaLabel="Ouvrir le formulaire"
+              >
+                <ContactForm />
+              </FormGate>
             </div>
           </div>
         </div>
@@ -477,12 +488,17 @@ export default function Home() {
         <div className="mx-auto max-w-[1400px] px-5 pt-20 pb-10 sm:px-8">
           <div className="flex flex-wrap items-start justify-between gap-10">
             <div>
-              <p className="display flex items-center gap-3 text-3xl font-black">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
+                <span className="rounded-2xl bg-paper px-3.5 py-2.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/images/kcc-mark.webp" alt="KCC, Korean Culture Club" className="h-12 w-auto" />
+                </span>
+                <span className="display text-2xl font-black text-paper/50" aria-hidden="true">×</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/images/insta/logo.webp" alt="Logo du Korean Culture Club EMSI" className="h-14 w-14 rounded-full bg-paper object-cover ring-2 ring-pink" /> KCC
-              </p>
-              <p className="mt-3 max-w-sm leading-relaxed font-medium opacity-75">
-                Korean Culture Club de l&apos;EMSI Casablanca.
+                <img src="/images/emsi-logo-white.png" alt="EMSI, École Marocaine des Sciences de l'Ingénieur" className="h-11 w-auto opacity-90" />
+              </div>
+              <p className="mt-4 max-w-sm leading-relaxed font-medium opacity-75">
+                Club de l&apos;EMSI Casablanca. Korean Culture Club,
                 Connect, Learn, Share.
               </p>
             </div>
