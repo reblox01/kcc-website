@@ -14,25 +14,32 @@ export const KCC = {
 };
 
 /**
- * Latest Instagram posts, newest first. Embeds are served live by
- * Instagram for each permalink; update this list when the club posts.
- * Picnic post dated 22 Dec 2026 is the latest known post.
+ * Latest Instagram content, newest first. Update this list when the club
+ * posts. The reel video file is the club's own reel, saved locally because
+ * Instagram CDN video URLs are signed and expire; the card links back to
+ * the original reel. Post cards use the club's real poster images at
+ * normal portrait post ratio and link to the post.
  */
+export const INSTAGRAM_REEL = {
+  permalink: "https://www.instagram.com/reel/DefG6xyA7VZ/",
+  video: "/videos/reel-join-kcc.mp4",
+  poster: "/images/reel-join-kcc-poster.webp",
+  caption: "The voices said join KCC",
+  date: "14 octobre 2026",
+};
+
 export const INSTAGRAM_POSTS = [
   {
     permalink: "https://www.instagram.com/p/DhQKRP2gCXZ/",
+    image: "/images/insta/picnic.webp",
     caption: "Korean Picnic, Parc de la Ligue Arabe",
     date: "22 décembre 2026",
   },
   {
     permalink: "https://www.instagram.com/p/Dfe5Dj8gMUX/",
+    image: "/images/insta/kimbap-workshop.webp",
     caption: "Atelier cuisine coréenne, Let's Make Kimbap",
     date: "Novembre 2026",
-  },
-  {
-    permalink: "https://www.instagram.com/p/Deokon8g1hn/",
-    caption: "Cérémonie d'ouverture du club",
-    date: "24 octobre 2026",
   },
 ];
 
