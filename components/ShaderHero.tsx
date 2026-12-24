@@ -58,11 +58,11 @@ export default function ShaderHero() {
         float f = fbm(p * 1.6 + 2.6 * r);
         f += 0.16 * exp(-md * 2.6);
 
-        vec3 ink   = vec3(0.055, 0.047, 0.075);
-        vec3 red   = vec3(0.78, 0.24, 0.18);
-        vec3 blue  = vec3(0.11, 0.31, 0.54);
-        vec3 gold  = vec3(0.79, 0.64, 0.15);
-        vec3 paper = vec3(0.95, 0.93, 0.87);
+        vec3 ink   = vec3(0.039, 0.055, 0.173);
+        vec3 red   = vec3(0.85, 0.02, 0.16);
+        vec3 blue  = vec3(0.07, 0.16, 0.42);
+        vec3 gold  = vec3(0.95, 0.55, 0.67);
+        vec3 paper = vec3(1.0, 0.97, 0.92);
 
         vec3 col = ink;
         col = mix(col, blue, smoothstep(0.34, 0.78, f) * 0.8);

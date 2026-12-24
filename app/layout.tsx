@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: "KCC · Korean Culture Club EMSI Casablanca",
   description:
     "Le Korean Culture Club de l'EMSI Casablanca. K-pop, gastronomie, langue, K-drama et culture coréenne. Connect, Learn, Share.",
+  icons: { icon: "/images/insta/logo.webp", apple: "/images/insta/logo.webp" },
   openGraph: {
     title: "KCC · Korean Culture Club EMSI Casablanca",
     description:

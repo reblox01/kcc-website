@@ -1,17 +1,20 @@
-/* Hallmark · genre: atmospheric-playful · theme: custom dancheong · signature: taegeuk shader + Hangul type as architecture · nav: blend bar · footer: mast */
+/* Hallmark · genre: atmospheric-playful · theme: club brand sakura navy taegeuk, sampled from real logo · signature: taegeuk shader + Hangul type as architecture · nav: blend bar · footer: mast */
 /* critique: idea from subject (taegeuk, dancheong, hanji, Hangul) · waive: animated gradient text + marquee + spotlight requested explicitly by Sohail (Magic UI / Aceternity spirit) */
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #121016;
-  --color-ink-2: #1b1822;
-  --color-paper: #f3ecdd;
-  --color-paper-2: #e9dfc9;
-  --color-red: #c73e2e;
-  --color-red-deep: #9e2b1f;
-  --color-blue: #1d4e89;
-  --color-blue-deep: #14365f;
-  --color-gold: #c9a227;
+  --color-ink: #0a0e2c;
+  --color-ink-2: #151a3d;
+  --color-paper: #fff7ea;
+  --color-paper-2: #fdeef2;
+  --color-red: #d90429;
+  --color-red-deep: #a60320;
+  --color-blue: #122a6b;
+  --color-blue-deep: #0a1a47;
+  --color-gold: #f28bab;
+  --color-pink: #f6a8bd;
+  --color-pink-deep: #e75480;
+  --color-plum: #502537;
   --color-jade: #2e7d6b;
   --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
   --font-body: var(--font-archivo), "Archivo", system-ui, sans-serif;
@@ -19,11 +22,13 @@
 }
 
 :root {
-  --ink: #121016;
-  --paper: #f3ecdd;
-  --red: #c73e2e;
-  --blue: #1d4e89;
-  --gold: #c9a227;
+  --ink: #0a0e2c;
+  --paper: #fff7ea;
+  --red: #d90429;
+  --blue: #122a6b;
+  --gold: #f28bab;
+  --pink: #f6a8bd;
+  --pink-deep: #e75480;
 }
 
 html, body { overflow-x: clip; }
@@ -91,7 +96,7 @@ body {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 162, 39, 0.22), transparent 65%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(242, 139, 171, 0.28), transparent 65%);
   opacity: 0;
   transition: opacity 0.35s ease;
   pointer-events: none;
@@ -104,7 +109,7 @@ body {
   content: "";
   position: absolute;
   inset: -60%;
-  background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 162, 39, 0.9) 40deg, transparent 90deg);
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(242, 139, 171, 0.95) 40deg, transparent 90deg);
   animation: spin 6s linear infinite;
   pointer-events: none;
 }
@@ -113,8 +118,8 @@ body {
 .hanji {
   background-color: var(--paper);
   background-image:
-    radial-gradient(rgba(18, 16, 22, 0.055) 1px, transparent 1px),
-    radial-gradient(rgba(199, 62, 46, 0.05) 1px, transparent 1px);
+    radial-gradient(rgba(10, 14, 44, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(231, 84, 128, 0.07) 1px, transparent 1px);
   background-size: 22px 22px, 34px 34px;
   background-position: 0 0, 11px 17px;
 }
@@ -127,7 +132,7 @@ body {
     var(--gold) 56px 72px,
     var(--blue) 72px 128px,
     var(--paper) 128px 140px,
-    #2e7d6b 140px 184px,
+    #f6a8bd 140px 184px,
     var(--ink) 184px 196px
   );
 }
