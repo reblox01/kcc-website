@@ -1,0 +1,151 @@
+/* Hallmark · genre: atmospheric-playful · theme: custom dancheong · signature: taegeuk shader + Hangul type as architecture · nav: blend bar · footer: mast */
+/* critique: idea from subject (taegeuk, dancheong, hanji, Hangul) · waive: animated gradient text + marquee + spotlight requested explicitly by Sohail (Magic UI / Aceternity spirit) */
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #121016;
+  --color-ink-2: #1b1822;
+  --color-paper: #f3ecdd;
+  --color-paper-2: #e9dfc9;
+  --color-red: #c73e2e;
+  --color-red-deep: #9e2b1f;
+  --color-blue: #1d4e89;
+  --color-blue-deep: #14365f;
+  --color-gold: #c9a227;
+  --color-jade: #2e7d6b;
+  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-body: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-kr: var(--font-noto-kr), "Noto Sans KR", sans-serif;
+}
+
+:root {
+  --ink: #121016;
+  --paper: #f3ecdd;
+  --red: #c73e2e;
+  --blue: #1d4e89;
+  --gold: #c9a227;
+}
+
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--red); color: var(--paper); }
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  line-height: 0.88;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.kr { font-family: var(--font-kr); }
+
+/* Animated gradient text, dancheong red to gold to blue, requested effect */
+.gradient-text {
+  background: linear-gradient(100deg, var(--red) 0%, var(--gold) 38%, var(--paper) 55%, var(--blue) 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 7s ease-in-out infinite alternate;
+}
+@keyframes gradient-pan {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+/* Marquee */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 26s linear infinite;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Rotating taegeuk */
+.spin-slow { animation: spin 24s linear infinite; transform-origin: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.float-y { animation: float-y 5s ease-in-out infinite alternate; }
+@keyframes float-y {
+  from { transform: translateY(-6px); }
+  to { transform: translateY(8px); }
+}
+
+/* Spotlight card, pointer tracked via CSS vars set in JS */
+.spotlight { position: relative; }
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 162, 39, 0.22), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.spotlight:hover::before, .spotlight:focus-within::before { opacity: 1; }
+
+/* Border beam on featured card */
+.beam { position: relative; overflow: hidden; }
+.beam::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(201, 162, 39, 0.55) 40deg, transparent 90deg);
+  animation: spin 6s linear infinite;
+  pointer-events: none;
+}
+
+/* Hanji paper texture, pure CSS */
+.hanji {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(18, 16, 22, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(199, 62, 46, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px, 34px 34px;
+  background-position: 0 0, 11px 17px;
+}
+
+/* Dancheong stripe */
+.dancheong {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--red) 0 56px,
+    var(--gold) 56px 72px,
+    var(--blue) 72px 128px,
+    var(--paper) 128px 140px,
+    #2e7d6b 140px 184px,
+    var(--ink) 184px 196px
+  );
+}
+
+/* Vertical Hangul */
+.vertical { writing-mode: vertical-rl; text-orientation: upright; }
+
+.btn-primary {
+  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.card-lift { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.card-lift:hover { transform: translateY(-6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track, .spin-slow, .float-y, .gradient-text, .beam::after { animation: none !important; }
+  .btn-primary, .card-lift, .spotlight::before { transition: none !important; }
+}
