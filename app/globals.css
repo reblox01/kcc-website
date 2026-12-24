@@ -140,6 +140,31 @@ body {
 /* Vertical Hangul */
 .vertical { writing-mode: vertical-rl; text-orientation: upright; }
 
+/* Navbar states: transparent cream-on-dark in hero, cream bar navy text
+   after hero. Toggled by GSAP ScrollTrigger adding .nav-solid. */
+.nav-shell {
+  color: var(--paper);
+  background: transparent;
+  transition: background-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease;
+}
+.nav-shell .nav-ig {
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.5s ease, color 0.5s ease, transform 0.25s ease;
+}
+.nav-shell.nav-solid {
+  color: var(--ink);
+  background: rgba(255, 247, 234, 0.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(10, 14, 44, 0.12), 0 12px 32px rgba(10, 14, 44, 0.14);
+}
+.nav-shell.nav-solid .nav-mark-cream { opacity: 0; }
+.nav-shell.nav-solid .nav-mark-navy { opacity: 1; }
+.nav-shell.nav-solid .nav-ig {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 .btn-primary {
   transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }

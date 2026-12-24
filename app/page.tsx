@@ -52,19 +52,21 @@ export default function Home() {
     <main className="bg-ink text-paper">
       <Motion />
 
-      {/* Nav */}
-      <header className="fixed inset-x-0 top-0 z-50 bg-ink/90 backdrop-blur-md">
+      {/* Nav: transparent with cream mark in hero, cream bar with navy
+          mark after hero. State toggled by GSAP ScrollTrigger in Motion. */}
+      <header data-nav className="nav-shell fixed inset-x-0 top-0 z-50">
+        <div data-scroll-progress className="dancheong absolute inset-x-0 top-0 h-1 origin-left scale-x-0" aria-hidden="true" />
         <nav
           className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-3.5 sm:px-8"
           aria-label="Navigation principale"
         >
-          <a href="#top" aria-label="KCC, retour en haut" className="flex items-center">
-            <span className="rounded-xl bg-paper px-2.5 py-1.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/kcc-mark.webp" alt="KCC, Korean Culture Club EMSI" className="h-8 w-auto sm:h-9" />
-            </span>
+          <a href="#top" aria-label="KCC, retour en haut" className="relative flex items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/kcc-mark-cream.webp" alt="KCC, Korean Culture Club EMSI" className="nav-mark-cream h-9 w-auto transition-opacity duration-500 sm:h-10" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/kcc-mark.webp" alt="" aria-hidden="true" className="nav-mark-navy absolute top-0 left-0 h-9 w-auto opacity-0 transition-opacity duration-500 sm:h-10" />
           </a>
-          <div className="hidden items-center gap-8 font-semibold text-paper md:flex">
+          <div className="hidden items-center gap-8 font-semibold md:flex">
             <a href="#club" className="hover:opacity-70">Le club</a>
             <a href="#univers" className="hover:opacity-70">Univers</a>
             <a href="#evenements" className="hover:opacity-70">Événements</a>
@@ -84,7 +86,7 @@ export default function Home() {
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram du club, @kcc.emsi"
-              className="btn-primary inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper text-ink"
+              className="btn-primary nav-ig inline-flex h-10 w-10 items-center justify-center rounded-full"
             >
               <Instagram className="h-5 w-5" aria-hidden="true" />
             </a>
@@ -110,7 +112,7 @@ export default function Home() {
           안녕하세요
         </div>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pt-32 pb-10 sm:px-8">
+        <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-end px-5 pt-32 pb-10 sm:px-8" data-hero-content>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img data-hero src="/images/insta/logo.webp" alt="Logo du Korean Culture Club EMSI" className="float-y mb-6 h-28 w-28 rounded-full bg-paper object-cover shadow-2xl ring-4 ring-pink sm:h-36 sm:w-36" />
           <div data-hero className="flex flex-wrap items-center gap-x-5 gap-y-3">
@@ -161,7 +163,7 @@ export default function Home() {
 
       {/* Marquee */}
       <div className="overflow-hidden bg-red py-4 text-paper" aria-hidden="true">
-        <div className="marquee-track">
+        <div className="marquee-track" data-marquee>
           {[0, 1].map((copy) => (
             <div key={copy} className="display flex shrink-0 items-center gap-8 pr-8 text-3xl font-black whitespace-nowrap sm:text-4xl">
               {["CONNECT", "연결", "LEARN", "배우다", "SHARE", "나누다", "KCC EMSI", "한국문화클럽"].map(
@@ -332,7 +334,7 @@ export default function Home() {
         <div className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <h2 className="display max-w-2xl text-5xl font-black sm:text-7xl" data-reveal-solo>
-              Derniers posts.
+              Le club, en reel.
             </h2>
             <p className="max-w-sm leading-relaxed font-medium opacity-80" data-reveal-solo>
               Le club vit sur Instagram : annonces, ateliers et sorties,
@@ -489,10 +491,8 @@ export default function Home() {
           <div className="flex flex-wrap items-start justify-between gap-10">
             <div>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
-                <span className="rounded-2xl bg-paper px-3.5 py-2.5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/images/kcc-mark.webp" alt="KCC, Korean Culture Club" className="h-12 w-auto" />
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/kcc-mark-cream.webp" alt="KCC, Korean Culture Club" className="h-14 w-auto" />
                 <span className="display text-2xl font-black text-paper/50" aria-hidden="true">×</span>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/images/emsi-logo-white.png" alt="EMSI, École Marocaine des Sciences de l'Ingénieur" className="h-11 w-auto opacity-90" />
@@ -522,7 +522,7 @@ export default function Home() {
             </nav>
           </div>
           <p
-            className="display mt-16 text-[clamp(4rem,17vw,15rem)] leading-none font-black whitespace-nowrap text-paper/[0.13] select-none"
+            className="display mt-16 text-[clamp(4rem,17vw,15rem)] leading-none font-black whitespace-nowrap text-paper/[0.13] select-none" data-footer-mast
             aria-hidden="true"
           >
             KCC · 한국
